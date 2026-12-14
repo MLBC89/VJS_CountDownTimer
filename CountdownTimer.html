@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<div id="countdown"></div>
+
+<script>
+let minutes = parseInt(prompt("Enter countdown time in minutes:"), 10);
+
+if (!isNaN(minutes) && minutes > 0) {
+    let seconds = minutes * 60;
+
+    const countdown = document.getElementById("countdown");
+
+    function update() {
+        const mm = String(Math.floor(seconds / 60)).padStart(2, "0");
+        const ss = String(seconds % 60).padStart(2, "0");
+
+        countdown.textContent = `${mm}:${ss}`;
+
+        if (seconds <= 0) {
+            clearInterval(timer);
+            return;
+        }
+
+        seconds--;
+    }
+
+    update();
+    const timer = setInterval(update, 1000);
+}
+</script>
+
+</body>
+</html>
